@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dripzone — هوديز بريميوم وطباعة فيرال ف كازا. سيت ويب مسبوك للمحلات." />
+  <title>Dripzone — Premium Hoodies & Web Agency | Casablanca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #8B2BE2;
+      --primary-glow: #B44DFF;
+      --accent: #00F5D4;
+      --bg: #07030F;
+      --card: rgba(255,255,255,0.04);
+      --text: #F8F4FF;
+      --muted: rgba(248,244,255,0.65);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Outfit', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .glow-orb {
+      position: fixed; border-radius: 50%; filter: blur(90px); pointer-events: none; z-index: 0;
+    }
+    .orb-1 { width: 420px; height: 420px; background: var(--primary); top: -120px; right: -80px; opacity: 0.35; }
+    .orb-2 { width: 360px; height: 360px; background: var(--accent); bottom: 10%; left: -100px; opacity: 0.18; }
+    .wrap { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .logo { font-size: 1.75rem; font-weight: 900; letter-spacing: -0.03em; }
+    .logo span { color: var(--primary-glow); }
+    nav a {
+      color: var(--muted); text-decoration: none; margin-inline-start: 1.5rem;
+      font-weight: 600; font-size: 0.95rem; transition: color 0.2s;
+    }
+    nav a:hover { color: var(--text); }
+    .hero { padding: 5rem 0 4rem; text-align: center; }
+    .badge {
+      display: inline-block; padding: 0.4rem 1rem; border-radius: 999px;
+      background: rgba(139,43,226,0.2); border: 1px solid rgba(180,77,255,0.4);
+      font-size: 0.85rem; font-weight: 700; color: var(--primary-glow); margin-bottom: 1.5rem;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.75rem); font-weight: 900; line-height: 1.1;
+      margin-bottom: 1.25rem; letter-spacing: -0.03em;
+    }
+    .hero p { font-size: 1.15rem; color: var(--muted); max-width: 640px; margin: 0 auto 2rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.95rem 1.75rem; border-radius: 12px; font-weight: 700;
+      text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-glow));
+      color: #fff; box-shadow: 0 8px 32px rgba(139,43,226,0.45);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(139,43,226,0.55); }
+    .btn-ghost {
+      border: 1px solid rgba(255,255,255,0.2); color: var(--text);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    section { padding: 4rem 0; }
+    .section-title {
+      text-align: center; font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem;
+    }
+    .section-sub { text-align: center; color: var(--muted); margin-bottom: 2.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .card {
+      background: var(--card); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px; padding: 2rem; transition: border-color 0.25s, transform 0.25s;
+    }
+    .card:hover { border-color: rgba(180,77,255,0.45); transform: translateY(-4px); }
+    .card.featured {
+      border-color: rgba(0,245,212,0.35);
+      background: linear-gradient(160deg, rgba(139,43,226,0.12), rgba(0,245,212,0.06));
+    }
+    .price { font-size: 2.5rem; font-weight: 900; color: var(--accent); margin: 0.75rem 0; }
+    .price small { font-size: 1rem; color: var(--muted); font-weight: 600; }
+    .card h3 { font-size: 1.35rem; margin-bottom: 0.5rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .tag {
+      display: inline-block; margin-top: 1rem; padding: 0.35rem 0.75rem;
+      border-radius: 8px; background: rgba(0,245,212,0.12); color: var(--accent);
+      font-size: 0.8rem; font-weight: 700;
+    }
+    .agency-block {
+      margin-top: 3rem; padding: 2.5rem; border-radius: 24px;
+      background: linear-gradient(135deg, rgba(139,43,226,0.15), rgba(7,3,15,0.9));
+      border: 1px solid rgba(180,77,255,0.3); text-align: center;
+    }
+    .agency-block h3 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .agency-block p { color: var(--muted); max-width: 560px; margin: 0 auto 1.5rem; }
+    footer {
+      padding: 2rem 0; text-align: center; color: var(--muted); font-size: 0.9rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    @media (max-width: 640px) {
+      nav { display: none; }
+      .hero { padding-top: 3rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+  <div class="wrap">
+    <header>
+      <div class="logo">DRIP<span>ZONE</span></div>
+      <nav>
+        <a href="#hoodies">الهوديز</a>
+        <a href="#prints">الطباعة</a>
+        <a href="#agency">الويب</a>
+      </nav>
+    </header>
+    <section class="hero">
+      <div class="badge">كازا — Premium Streetwear & Web Agency</div>
+      <h1>الحطة النقية<br />والسيت المسبوك</h1>
+      <p>هوديز بريميوم بجودة طوب، طباعة فيرال بثمن هرس، ومواقع ويب كتحوّل المحلات د كازا لآلات ديال المبيعات.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#hoodies">شوف العروض</a>
+        <a class="btn btn-ghost" href="#agency">خدمة الويب</a>
+      </div>
+    </section>
+    <section id="hoodies">
+      <h2 class="section-title">هوديز بريميوم — Blank Collection</h2>
+      <p class="section-sub">كاليتي طوب، قماش مريح، وستيل نقي للسات د كازا</p>
+      <div class="grid">
+        <div class="card featured">
+          <h3>Premium Blank Hoodie</h3>
+          <p>هودي فاضي بريميوم — قماش ثقيل، كتفي واسعين، وجودة خياطة مسبوكة.</p>
+          <div class="price">140 <small>درهم</small></div>
+          <span class="tag">الأكثر مبيعاً</span>
+        </div>
+        <div class="card">
+          <h3>Heavy Cotton Blend</h3>
+          <p>مزيج قطن فاخر — مريح ف الشتا والخريف، لون ثابت وما كيبلىش بسرعة.</p>
+          <div class="price">140 <small>درهم</small></div>
+        </div>
+        <div class="card">
+          <h3>Oversized Fit</h3>
+          <p>فيت واسع عصري — الحطة الهربانة د السات بلا ما تضحي بالراحة.</p>
+          <div class="price">140 <small>درهم</small></div>
+        </div>
+      </div>
+    </section>
+    <section id="prints">
+      <h2 class="section-title">عرض الطباعة الفيرال</h2>
+      <p class="section-sub">4 طبعات بثمن واحد — العرض لي هرس السوق ف كازا</p>
+      <div class="grid">
+        <div class="card featured">
+          <h3>4 Prints Bundle</h3>
+          <p>ربعة ديال الطبعات على الهودي ديالك — ديزاين مخصص، لمعة نقية، وتسليم سريع.</p>
+          <div class="price">120 <small>درهم / 4 طبعات</small></div>
+          <span class="tag">عرض فيرال — كمية محدودة</span>
+        </div>
+        <div class="card">
+          <h3>Custom Design</h3>
+          <p>صاوب اللوغو ديالك ولا الديزاين ديال الماركة ديالك — فريق محترف ف كازا.</p>
+          <div class="price">120 <small>درهم</small></div>
+        </div>
+        <div class="card">
+          <h3>Bulk Orders</h3>
+          <p>للمحلات والبراندات — ثمن خاص على الكميات، بإذن الله نخدمك مزيان.</p>
+          <div class="price">تواصل</div>
+        </div>
+      </div>
+    </section>
+    <section id="agency">
+      <h2 class="section-title">Dripzone Web Agency</h2>
+      <p class="section-sub">سيت ويب مسبوك لكل محل — مرة واحدة، مدى الحياة</p>
+      <div class="agency-block">
+        <h3>السيت غايبقا ديالك خدام وكيجيب المبيعات</h3>
+        <p>ما كاين لا اشتراك شهري ولا تجديد سنوي. خدمة مسبوكة، تصميم بريميوم، ونشر لايف على GitHub Pages — كليان جداد بإذن الله.</p>
+        <a class="btn btn-primary" href="https://wa.me/212600000000" target="_blank" rel="noopener">تواصل ف واتساب</a>
+      </div>
+    </section>
+    <footer>
+      <p>&copy; 2026 Dripzone — Casablanca, Morocco. Premium Hoodies & Web Design.</p>
+    </footer>
+  </div>
+</body>
+</html>
